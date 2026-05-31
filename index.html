@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vape Shop - Каталог жидкостей и испарителей</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🔥 Vape Shop</h1>
+        <p>Жидкости и испарители для вейпа</p>
+    </header>
+    
+    <button class="menu-btn" onclick="toggleMenu()">☰ Каталог</button>
+    <button class="cart-btn" onclick="toggleCart()">🛒 Корзина (<span id="cart-count">0</span>)</button>
+    
+    <!-- Боковое меню -->
+    <div class="sidebar" id="sidebar">
+        <button class="sidebar-close" onclick="toggleMenu()">✕</button>
+        <h2>📂 Категории</h2>
+        
+        <div class="filter-section">
+            <h3>Тип товара:</h3>
+            <label class="filter-option">
+                <input type="radio" name="category" value="all" checked onchange="filterProducts()">
+                <span>Все товары</span>
+            </label>
+            <label class="filter-option">
+                <input type="radio" name="category" value="liquid" onchange="filterProducts()">
+                <span>Жидкости</span>
+            </label>
+            <label class="filter-option">
+                <input type="radio" name="category" value="pod" onchange="filterProducts()">
+                <span>Поды</span>
+            </label>
+            <label class="filter-option">
+                <input type="radio" name="category" value="coils" onchange="filterProducts()">
+                <span>Испарители</span>
+            </label>
+        </div>
+        
+        <div class="filter-section">
+            <h3>Производитель:</h3>
+            <label class="filter-option">
+                <input type="radio" name="brand" value="all" checked onchange="filterProducts()">
+                <span>Все бренды</span>
+            </label>
+            <label class="filter-option">
+                <input type="radio" name="brand" value="nasty" onchange="filterProducts()">
+                <span>Nasty Juice</span>
+            </label>
+            <label class="filter-option">
+                <input type="radio" name="brand" value="vaporesso" onchange="filterProducts()">
+                <span>Vaporesso</span>
+            </label>
+            <label class="filter-option">
+                <input type="radio" name="brand" value="geekvape" onchange="filterProducts()">
+                <span>GeekVape</span>
+            </label>
+            <label class="filter-option">
+                <input type="radio" name="brand" value="husky" onchange="filterProducts()">
+                <span>Husky</span>
+            </label>
+            <label class="filter-option">
+                <input type="radio" name="brand" value="five" onchange="filterProducts()">
+                <span>Five Salts</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+    
+    <main class="catalog" id="catalog"></main>
+    
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-content">
+            <button class="cart-close" onclick="toggleCart()">✕</button>
+            <h2>🛒 Ваша корзина</h2>
+            <div id="cart-items"></div>
+            <div class="cart-total">Итого: <span id="cart-total">0</span> BYN</div>
+            <button class="checkout-btn" onclick="checkout()">Оформить заказ</button>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2026 Vape Shop Минск</p>
+    </footer>
+    
+    <script src="products.js"></script>
+    <script src="cart.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
